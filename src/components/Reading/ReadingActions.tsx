@@ -3,6 +3,7 @@ import type { Reading } from "../../engine/reading";
 import { cardByIndex } from "../../data/cards";
 import { copyToClipboard } from "../../utils/clipboard";
 import { renderReadingImage, downloadBlob } from "../../export/exportImage";
+import { buildReadingPrompt } from "../../export/exportPrompt";
 import styles from "./ReadingActions.module.css";
 
 export function ReadingActions({ reading }: { reading: Reading }) {
@@ -17,6 +18,11 @@ export function ReadingActions({ reading }: { reading: Reading }) {
   async function handleCopy() {
     const ok = await copyToClipboard(reading.seed);
     showToast(ok ? "Seed copied" : "Couldn't copy: seed shown above");
+  }
+
+  async function handleCopyPrompt() {
+    const ok = await copyToClipboard(buildReadingPrompt(reading));
+    showToast(ok ? "Prompt copied" : "Couldn't copy prompt");
   }
 
   async function handleExport() {
@@ -46,6 +52,9 @@ export function ReadingActions({ reading }: { reading: Reading }) {
       <div className={styles.actions}>
         <button type="button" className={styles.actionButton} onClick={handleCopy}>
           Copy seed
+        </button>
+        <button type="button" className={styles.actionButton} onClick={handleCopyPrompt}>
+          Copy AI prompt
         </button>
         <button type="button" className={styles.actionButton} onClick={handleExport} disabled={exporting}>
           {exporting ? "Exporting…" : "Export image"}
